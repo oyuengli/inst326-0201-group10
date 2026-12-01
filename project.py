@@ -14,13 +14,16 @@ class Player:
 
 class Card:
     
-    def __init__(self, value):
-        self.value = value
+    def __init__(self, rank):
+        self.rank = rank
 
     def compare_to(self):
         pass
 
+        
+class Game:
     
+    def __init__(self, players):
+        self.players = players
 
-
-
+   

@@ -1,0 +1,51 @@
+class Players:
+    def __init__(self, id, cards, rps, cumulative_val):
+        """defines attributes for the Player class
+
+        Args:
+            id (int): player identification number
+            cards (list of card objects): cards the player is currently holding
+            rps (str): "hand" signal a player is throwing for rock-paper-scissors
+            cumulative_val (int): cumulative value points of cards player is holding
+        """
+        self.id = 0
+        self.cards = [] 
+        self.rps = ''
+        self.cumulative_val = ''
+
+class Cards:
+    def __init__(self, holder, card_name, suit, value_points):
+        """defines attributes for the Card class
+
+        Args:
+            holder (str): player holding the card
+            card_name (str): name of the card (e.g Queen of Hearts)
+            suit (str)): suit of card
+            value_points (int): numerical value of the card
+        """
+        self.holder = ''
+        self.card_name = ''
+        self.suit = ''
+        self.value_points = 0
+        
+class Game:
+    """_summary_
+    """
+    def __init__(self, players):
+        self.players = []
+    
+    def import_deck():
+         pass
+    
+    def play_rps(player1, player2):
+        pass
+        
+    def eliminate_player():
+        pass
+
+    def next_player(self):
+            pass
+        
+    def next_round(self):
+            pass    
+        
