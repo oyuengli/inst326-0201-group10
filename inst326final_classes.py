@@ -44,8 +44,10 @@ class Game:
         pass
 
     def next_player(self):
-            pass
+        pass
         
     def next_round(self):
-            pass    
+            self.current_round += 1
+            self.current_player = 0
+            self.current_turn = 0
         
