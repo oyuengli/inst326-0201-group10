@@ -1,5 +1,5 @@
 class Players:
-    def __init__(self, id, cards, rps, cumulative_val):
+    def __init__(self, id, cards=[], rps="", cumulative_val=0):
         """defines attributes for the Player class
 
         Args:
@@ -9,9 +9,9 @@ class Players:
             cumulative_val (int): cumulative value points of cards player is holding
         """
         self.id = 0
-        self.cards = [] 
-        self.rps = ''
-        self.cumulative_val = ''
+        self.cards = cards
+        self.rps = rps
+        self.cumulative_val = cumulative_val
 
 class Cards:
     def __init__(self, card_name, suit, value_points=0, holder=None):
