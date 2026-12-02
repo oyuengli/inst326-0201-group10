@@ -13,3 +13,13 @@ If all players at the end of the round hold the same amount of cards, the elimin
 ## Prerequisites
 
 * Python 3.14
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| `README.md` | Project overview, game rules, and documentation. |
+| `inst326final_classes.py` | Contains the foundational `Players`, `Cards`, and `Game` class definitions. |
+| `project.py` | Contains preliminary `Player`, `Card`, and `Game` class structures. |
+| `deck.json` | Stores the card data used for the game's deck. |
+| `inst326.txt` | Additional project-related text file. |
