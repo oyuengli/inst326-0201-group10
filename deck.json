@@ -1,0 +1,328 @@
+[
+  {
+    "suit": "hearts",
+    "rank": "2",
+    "value": 2,
+    "code": "2H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "3",
+    "value": 3,
+    "code": "3H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "4",
+    "value": 4,
+    "code": "4H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "5",
+    "value": 5,
+    "code": "5H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "6",
+    "value": 6,
+    "code": "6H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "7",
+    "value": 7,
+    "code": "7H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "8",
+    "value": 8,
+    "code": "8H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "9",
+    "value": 9,
+    "code": "9H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "10",
+    "value": 10,
+    "code": "10H"
+  },
+  {
+    "suit": "hearts",
+    "rank": "J",
+    "value": 11,
+    "code": "JH"
+  },
+  {
+    "suit": "hearts",
+    "rank": "Q",
+    "value": 12,
+    "code": "QH"
+  },
+  {
+    "suit": "hearts",
+    "rank": "K",
+    "value": 13,
+    "code": "KH"
+  },
+  {
+    "suit": "hearts",
+    "rank": "A",
+    "value": 14,
+    "code": "AH"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "2",
+    "value": 2,
+    "code": "2D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "3",
+    "value": 3,
+    "code": "3D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "4",
+    "value": 4,
+    "code": "4D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "5",
+    "value": 5,
+    "code": "5D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "6",
+    "value": 6,
+    "code": "6D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "7",
+    "value": 7,
+    "code": "7D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "8",
+    "value": 8,
+    "code": "8D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "9",
+    "value": 9,
+    "code": "9D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "10",
+    "value": 10,
+    "code": "10D"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "J",
+    "value": 11,
+    "code": "JD"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "Q",
+    "value": 12,
+    "code": "QD"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "K",
+    "value": 13,
+    "code": "KD"
+  },
+  {
+    "suit": "diamonds",
+    "rank": "A",
+    "value": 14,
+    "code": "AD"
+  },
+  {
+    "suit": "clubs",
+    "rank": "2",
+    "value": 2,
+    "code": "2C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "3",
+    "value": 3,
+    "code": "3C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "4",
+    "value": 4,
+    "code": "4C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "5",
+    "value": 5,
+    "code": "5C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "6",
+    "value": 6,
+    "code": "6C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "7",
+    "value": 7,
+    "code": "7C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "8",
+    "value": 8,
+    "code": "8C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "9",
+    "value": 9,
+    "code": "9C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "10",
+    "value": 10,
+    "code": "10C"
+  },
+  {
+    "suit": "clubs",
+    "rank": "J",
+    "value": 11,
+    "code": "JC"
+  },
+  {
+    "suit": "clubs",
+    "rank": "Q",
+    "value": 12,
+    "code": "QC"
+  },
+  {
+    "suit": "clubs",
+    "rank": "K",
+    "value": 13,
+    "code": "KC"
+  },
+  {
+    "suit": "clubs",
+    "rank": "A",
+    "value": 14,
+    "code": "AC"
+  },
+  {
+    "suit": "spades",
+    "rank": "2",
+    "value": 2,
+    "code": "2S"
+  },
+  {
+    "suit": "spades",
+    "rank": "3",
+    "value": 3,
+    "code": "3S"
+  },
+  {
+    "suit": "spades",
+    "rank": "4",
+    "value": 4,
+    "code": "4S"
+  },
+  {
+    "suit": "spades",
+    "rank": "5",
+    "value": 5,
+    "code": "5S"
+  },
+  {
+    "suit": "spades",
+    "rank": "6",
+    "value": 6,
+    "code": "6S"
+  },
+  {
+    "suit": "spades",
+    "rank": "7",
+    "value": 7,
+    "code": "7S"
+  },
+  {
+    "suit": "spades",
+    "rank": "8",
+    "value": 8,
+    "code": "8S"
+  },
+  {
+    "suit": "spades",
+    "rank": "9",
+    "value": 9,
+    "code": "9S"
+  },
+  {
+    "suit": "spades",
+    "rank": "10",
+    "value": 10,
+    "code": "10S"
+  },
+  {
+    "suit": "spades",
+    "rank": "J",
+    "value": 11,
+    "code": "JS"
+  },
+  {
+    "suit": "spades",
+    "rank": "Q",
+    "value": 12,
+    "code": "QS"
+  },
+  {
+    "suit": "spades",
+    "rank": "K",
+    "value": 13,
+    "code": "KS"
+  },
+  {
+    "suit": "spades",
+    "rank": "A",
+    "value": 14,
+    "code": "AS"
+  },
+  {
+    "suit": "joker",
+    "rank": "joker",
+    "color": "red",
+    "value": 15,
+    "code": "J1"
+  },
+  {
+    "suit": "joker",
+    "rank": "joker",
+    "color": "black",
+    "value": 15,
+    "code": "J2"
+  }
+]

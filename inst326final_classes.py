@@ -14,7 +14,7 @@ class Players:
         self.cumulative_val = ''
 
 class Cards:
-    def __init__(self, holder, card_name, suit, value_points):
+    def __init__(self, card_name, suit, value_points=0, holder=None):
         """defines attributes for the Card class
 
         Args:
@@ -23,10 +23,10 @@ class Cards:
             suit (str)): suit of card
             value_points (int): numerical value of the card
         """
-        self.holder = ''
-        self.card_name = ''
-        self.suit = ''
-        self.value_points = 0
+        self.holder = holder
+        self.card_name = card_name
+        self.suit = suit
+        self.value_points = value_points
         
 class Game:
     """_summary_
@@ -34,13 +34,13 @@ class Game:
     def __init__(self, players):
         self.players = []
     
-    def import_deck():
+    def import_deck(self):
          pass
     
-    def play_rps(player1, player2):
+    def play_rps(self, player1, player2):
         pass
         
-    def eliminate_player():
+    def eliminate_player(self):
         pass
 
     def next_player(self):
