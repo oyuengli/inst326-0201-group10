@@ -1,3 +1,5 @@
+import json
+
 class Players:
     def __init__(self, id, cards=[], rps="", cumulative_val=0):
         """defines attributes for the Player class
@@ -34,8 +36,21 @@ class Game:
     def __init__(self, players):
         self.players = []
     
-    def import_deck(self):
-         pass
+    def import_deck(self, filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            card_info = json.load(f)
+        deck = []
+        for card in card_info:
+            if card["suit"] == "joker":
+                name = f"{card['color'].title()} Joker"
+                suit = "joker"
+            else:
+                rank = card["rank"]
+                suit = card["suit"]
+                name = f"{rank} of {suit.title()}"
+            deck.append(Cards(name, suit, card["value"]))
+        return deck
+        
     
     def play_rps(self, player1, player2):
         pass
