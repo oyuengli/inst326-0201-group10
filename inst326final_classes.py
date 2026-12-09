@@ -1,6 +1,6 @@
 import json
 
-class Players:
+class Player:
     def __init__(self, id, cards=[], rps="", cumulative_val=0):
         """defines attributes for the Player class
 
