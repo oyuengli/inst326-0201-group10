@@ -35,6 +35,7 @@ class Game:
     """
     def __init__(self, players):
         self.players = []
+        self.deck = []
     
     def import_deck(self, filepath):
         with open(filepath, "r", encoding="utf-8") as f:
@@ -51,6 +52,8 @@ class Game:
             deck.append(Cards(name, suit, card["value"]))
         return deck
         
+    def deal(self):
+        pass
     
     def play_rps(self, player1, player2):
         pass
