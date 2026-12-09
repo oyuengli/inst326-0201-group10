@@ -17,8 +17,12 @@ class Player:
         
     def add_card(self, card):
         self.hand.append(card)
+        self.cumulative_val += card.value
             
     def place_card(self):
+        pass
+    
+    def remove_card(self):
         pass
         
     def choose_rps(self):
