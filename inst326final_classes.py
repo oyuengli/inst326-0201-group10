@@ -15,14 +15,14 @@ class Player:
         self.rps = rps
         self.cumulative_val = cumulative_val
         
-        def add_card(self, card):
-            self.hand.append(card)
+    def add_card(self, card):
+        self.hand.append(card)
             
-        def place_card(self):
-            pass
+    def place_card(self):
+        pass
         
-        def choose_rps(self):
-            pass
+    def choose_rps(self):
+        pass
 
 class Card:
     def __init__(self, card_name, suit, value_points=0):
