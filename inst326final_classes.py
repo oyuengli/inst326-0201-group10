@@ -1,7 +1,7 @@
 import json, random
 
 class Player:
-    def __init__(self, id, cards=[], rps="", cumulative_val=0):
+    def __init__(self, id, cards=None, rps="", cumulative_val=0):
         """defines attributes for the Player class
 
         Args:
@@ -10,20 +10,24 @@ class Player:
             rps (str): "hand" signal a player is throwing for rock-paper-scissors
             cumulative_val (int): cumulative value points of cards player is holding
         """
-        self.id = 0
+        self.id = id
         self.hand = cards
         self.rps = rps
         self.cumulative_val = cumulative_val
         
     def add_card(self, card):
         self.hand.append(card)
-        self.cumulative_val += card.value
+        self.cumulative_val += card.value_points
             
     def place_card(self):
-        pass
-    
-    def remove_card(self):
-        pass
+        if len(self.hand) == 0:
+            return None
+        card = self.hand[0]
+        return card
+          
+    def remove_card(self, card):
+        self.hand.remove(card)
+        self.cumulative_val -= card.value_points
         
     def choose_rps(self):
         pass
