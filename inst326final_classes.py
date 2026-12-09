@@ -1,4 +1,4 @@
-import json
+import json, random
 
 class Player:
     def __init__(self, id, cards=[], rps="", cumulative_val=0):
@@ -11,30 +11,40 @@ class Player:
             cumulative_val (int): cumulative value points of cards player is holding
         """
         self.id = 0
-        self.cards = cards
+        self.hand = cards
         self.rps = rps
         self.cumulative_val = cumulative_val
+        
+        def add_card(self, card):
+            self.hand.append(card)
+            
+        def place_card(self):
+            pass
+        
+        def choose_rps(self):
+            pass
 
 class Card:
-    def __init__(self, card_name, suit, value_points=0, holder=None):
+    def __init__(self, card_name, suit, value_points=0):
         """defines attributes for the Card class
 
         Args:
-            holder (str): player holding the card
             card_name (str): name of the card (e.g Queen of Hearts)
             suit (str)): suit of card
             value_points (int): numerical value of the card
         """
-        self.holder = holder
         self.card_name = card_name
         self.suit = suit
         self.value_points = value_points
         
+    def compare_to(self, other : Card):
+        pass
+        
 class Game:
     """_summary_
     """
-    def __init__(self, players):
-        self.players = []
+    def __init__(self, players=[]):
+        self.players = players
         self.deck = []
     
     def import_deck(self, filepath):
@@ -61,7 +71,11 @@ class Game:
         return deck
         
     def deal(self, deck):
-        pass
+        player_count = len(self.players)
+        random.shuffle(deck)
+        card_count = 0
+        for card in deck:
+            self.players[card_count % player_count].add_card(card)
     
     def play_rps(self, player1, player2):
         pass
