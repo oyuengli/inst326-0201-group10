@@ -15,7 +15,7 @@ class Players:
         self.rps = rps
         self.cumulative_val = cumulative_val
 
-class Cards:
+class Card:
     def __init__(self, card_name, suit, value_points=0, holder=None):
         """defines attributes for the Card class
 
@@ -38,6 +38,14 @@ class Game:
         self.deck = []
     
     def import_deck(self, filepath):
+        """Reads a JSON file of cards and returns a list of Cards objects.
+
+         Args:
+            filepath (str): path to the JSON file
+
+        Returns:
+            list[Cards]: one Card object per entry in the file
+        """
         with open(filepath, "r", encoding="utf-8") as f:
             card_info = json.load(f)
         deck = []
@@ -49,10 +57,10 @@ class Game:
                 rank = card["rank"]
                 suit = card["suit"]
                 name = f"{rank} of {suit.title()}"
-            deck.append(Cards(name, suit, card["value"]))
+            deck.append(Card(name, suit, card["value"]))
         return deck
         
-    def deal(self):
+    def deal(self, deck):
         pass
     
     def play_rps(self, player1, player2):
