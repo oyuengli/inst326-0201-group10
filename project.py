@@ -1,4 +1,4 @@
-import inst326final_classes
+import json, inst326final_classes
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
     show_hands(game.players, "After the go-around")
 
 def show_hands(players, label):
-    print(f"--- {label} ---")
+    print(f"{label}")
     for p in players:
         top = ", ".join(str(c) for c in p.hand[:4])
         print(f"Player {p.id}: {len(p.hand)} cards, {p.cumulative_val} pts | top: {top}")

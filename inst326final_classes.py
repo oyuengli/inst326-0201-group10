@@ -36,16 +36,15 @@ class Player:
     def choose_rps(self):
         options = {"r": "rock", "p": "paper", "s": "scissors"}
         while True:
-            try:
-                choice = input("Choose rock (r), paper (p), or scissors (s):").strip().lower()
-                if choice not in options:
-                    break
-                else:
-                    raise ValueError("Invalid input, make sure your choice is either r, p, or s\n")
-            except ValueError as e:
-                print(e)
-        self.rps = options[choice]
-        return self.rps
+            choice = input(f"PLayer {self.id} Choose rock (r), paper (p), or scissors (s):").strip().lower()
+            if choice in options:            # "r" -> "rock"
+                choice = options[choice]
+
+            if choice in options.values():   # now "rock", "paper" or "scissors"
+                self.rps = choice
+                return choice
+
+            print("Invalid input, make sure your choice is r, p, s (or the full word).\n")
 
     def __str__(self):
         cards_str = ", ".join(str(card) for card in self.hand) if self.hand else "No cards"
@@ -127,6 +126,7 @@ class Game:
                 name = f"{rank} of {suit.title()}"
             deck.append(Card(name, suit, card["value"], card["rank"]))
         self.deck = deck
+        return deck
         
     def deal(self, deck):
         player_count = len(self.players)
@@ -201,7 +201,7 @@ class Game:
             win_card = card2
             lose_card = card1
         
-        yoinked = [win_card]
+        yoinked = [lose_card]
         if win_card.rank == "K":
             yoinked = loser.hand[:3]
             print(f"King was a winning card, steal the losers top 3 cards from player {loser.id}!\n")    
