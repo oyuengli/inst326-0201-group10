@@ -22,7 +22,7 @@ def main():
     game.deal(deck)
     
     show_hands(players, "Starting hands")
-    print("=== Go-around: every player attacks the player to their left ===\n")
+    print("Go-around: every player attacks the player to their left\n")
     game.play_go_around()
     show_hands(game.players, "After the go-around")
 
