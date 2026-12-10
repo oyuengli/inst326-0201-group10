@@ -29,8 +29,9 @@ class Player:
         self.hand.remove(card)
         self.cumulative_val -= card.value_points
     
-    def top_to_bottom(self):
-        self.hand.append(self.hand.pop())
+    def top_to_bottom(self, card):
+        self.remove_card(card)
+        self.add_card(card)
         
     def choose_rps(self):
         options = {"r": "rock", "p": "paper", "s": "scissors"}
@@ -58,7 +59,7 @@ class Player:
 
 
 class Card:
-    def __init__(self, card_name, suit, value_points=0):
+    def __init__(self, card_name, suit, value_points=0, rank=None):
         """defines attributes for the Card class
 
         Args:
@@ -69,9 +70,21 @@ class Card:
         self.card_name = card_name
         self.suit = suit
         self.value_points = value_points
+        self.rank = rank
         
     def compare_to(self, other: 'Card'):
-        if self.value_points > other.value_points:
+        
+        if self.rank == "joker" and other.rank == "joker":
+            return 0
+        elif self.rank == "joker" and other.rank == "K":
+            return 1
+        elif self.rank == "joker" and other.rank != "K":
+            return -1
+        elif other.rank == "joker" and self.rank == "K":
+            return -1
+        elif other.rank == "joker" and self.rank != "K":
+            return 1
+        elif self.value_points > other.value_points:
             return 1
         elif self.value_points < other.value_points:
             return -1
@@ -111,7 +124,7 @@ class Game:
                 rank = card["rank"]
                 suit = card["suit"]
                 name = f"{rank} of {suit.title()}"
-            deck.append(Card(name, suit, card["value"]))
+            deck.append(Card(name, suit, card["value"], card["rank"]))
         self.deck = deck
         
     def deal(self, deck):
@@ -146,6 +159,32 @@ class Game:
         self.current_round += 1
         self.current_player = 0
         self.current_turn = 0
+    
+    def fight_calculate(self, attacker, defender):
+        card1 = attacker.place_card()
+        card2 = defender.place_card()
+        print(f"Player {attacker.id} plays {card1} vs Player {defender.id} plays {card2}\n")
+        if card1.rank == "J" or card2.rank == "J":
+            print("Power card Jack has been played, time for rock-paper-scissors to decide the winner!\n")
+            winner = self.play_rps(attacker, defender)
+        else:
+            result = card1.compare_to(card2)
+            if result == 1:
+                winner = attacker
+            elif result == -1:
+                winner = defender
+            else:
+                print("Tied cards, rock-pwper-scissors for the winner!\n")
+                winner = self.play_rps(attacker, defender)
+        if winner == attacker:
+            loser = defender
+            win_card = card1
+            lose_card = card2
+        else:
+            loser = attacker
+            win_card = card2
+            lose_card = card1
+        winner.top_to_bottom(win_card)
 
     def __str__(self):
         players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
