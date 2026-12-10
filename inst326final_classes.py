@@ -1,7 +1,7 @@
 import json, random
 
 class Player:
-    def __init__(self, id, cards=[], rps="", cumulative_val=0):
+    def __init__(self, id, cards=None, rps="", cumulative_val=0):
         """defines attributes for the Player class
 
         Args:
@@ -11,7 +11,7 @@ class Player:
             cumulative_val (int): cumulative value points of cards player is holding
         """
         self.id = id
-        self.hand = cards
+        self.hand = cards if cards is not None else []
         self.rps = rps
         self.cumulative_val = cumulative_val
         
@@ -32,6 +32,17 @@ class Player:
     def choose_rps(self):
         pass
 
+    def __str__(self):
+        cards_str = ", ".join(str(card) for card in self.hand) if self.hand else "No cards"
+        return (
+            f"Player {self.id} | Points: {self.cumulative_val} | "
+            f"RPS: '{self.rps}' | Hand ({len(self.hand)}): [{cards_str}]"
+        )
+
+    def __repr__(self):
+        return f"Player(id={self.id}, cards={len(self.hand)}, pts={self.cumulative_val})"
+
+
 class Card:
     def __init__(self, card_name, suit, value_points=0):
         """defines attributes for the Card class
@@ -45,14 +56,25 @@ class Card:
         self.suit = suit
         self.value_points = value_points
         
-    def compare_to(self, other : Card):
-        pass
-        
+    def compare_to(self, other: 'Card'):
+        if self.value_points > other.value_points:
+            return 1
+        elif self.value_points < other.value_points:
+            return -1
+        return 0
+
+    def __str__(self):
+        return f"{self.card_name} ({self.value_points} pts)"
+
+    def __repr__(self):
+        return self.__str__()
+
+
 class Game:
     """_summary_
     """
-    def __init__(self, players=[]):
-        self.players = players
+    def __init__(self, players=None):
+        self.players = players if players is not None else []
         self.deck = []
     
     def import_deck(self, filepath):
@@ -84,6 +106,7 @@ class Game:
         card_count = 0
         for card in deck:
             self.players[card_count % player_count].add_card(card)
+            card_count += 1
     
     def play_rps(self, player1, player2):
         pass
@@ -95,6 +118,15 @@ class Game:
         pass
         
     def next_round(self):
-            self.current_round += 1
-            self.current_player = 0
-            self.current_turn = 0        
+        self.current_round += 1
+        self.current_player = 0
+        self.current_turn = 0
+
+    def __str__(self):
+        players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
+        return (
+            f"Game State:\n"
+            f"  Deck Size: {len(self.deck)} cards\n"
+            f"  Players ({len(self.players)}):\n"
+            f"  {players_str}"
+        )       
