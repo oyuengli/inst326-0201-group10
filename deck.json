@@ -74,7 +74,7 @@
   {
     "suit": "hearts",
     "rank": "A",
-    "value": 14,
+    "value": 1,
     "code": "AH"
   },
   {
@@ -152,7 +152,7 @@
   {
     "suit": "diamonds",
     "rank": "A",
-    "value": 14,
+    "value": 1,
     "code": "AD"
   },
   {
@@ -230,7 +230,7 @@
   {
     "suit": "clubs",
     "rank": "A",
-    "value": 14,
+    "value": 1,
     "code": "AC"
   },
   {
@@ -308,21 +308,21 @@
   {
     "suit": "spades",
     "rank": "A",
-    "value": 14,
+    "value": 1,
     "code": "AS"
   },
   {
     "suit": "joker",
     "rank": "joker",
     "color": "red",
-    "value": 15,
+    "value": 14,
     "code": "J1"
   },
   {
     "suit": "joker",
     "rank": "joker",
     "color": "black",
-    "value": 15,
+    "value": 14,
     "code": "J2"
   }
 ]

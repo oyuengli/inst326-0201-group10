@@ -28,9 +28,23 @@ class Player:
     def remove_card(self, card):
         self.hand.remove(card)
         self.cumulative_val -= card.value_points
+    
+    def top_to_bottom(self):
+        self.hand.append(self.hand.pop())
         
     def choose_rps(self):
-        pass
+        options = {"r": "rock", "p": "paper", "s": "scissors"}
+        while True:
+            try:
+                choice = input("Choose rock (r), paper (p), or scissors (s):").strip().lower()
+                if choice not in options:
+                    break
+                else:
+                    raise ValueError("Invalid input, make sure your choice is either r, p, or s\n")
+            except ValueError as e:
+                print(e)
+        self.rps = options[choice]
+        return self.rps
 
     def __str__(self):
         cards_str = ", ".join(str(card) for card in self.hand) if self.hand else "No cards"
@@ -102,6 +116,8 @@ class Game:
         
     def deal(self, deck):
         player_count = len(self.players)
+        if player_count < 3:
+            raise ValueError("Need 3 or more players to play game")
         random.shuffle(deck)
         card_count = 0
         for card in deck:
