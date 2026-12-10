@@ -103,6 +103,7 @@ class Game:
     def __init__(self, players=None):
         self.players = players if players is not None else []
         self.deck = []
+        self.eliminated = []
     
     def import_deck(self, filepath):
         """Reads a JSON file of cards and returns a list of Cards objects.
@@ -149,16 +150,31 @@ class Game:
             print(f"Player {winner.id} wins the rps\n")
             return winner
         
-    def eliminate_player(self):
-        pass
-
-    def next_player(self):
-        pass
+    def eliminate_player(self, player : Player):
+        print(f"Player {player.id} has been eliminated.\n")
+        self.players.remove(player)
+        self.eliminated.append(player)
+        if player.hand and len(self.players) >= 2:
+            to_be_dealt = []
+            for card in list(player.hand):
+                to_be_dealt.append(card)
+                player.remove_card(card)
+            random.shuffle(to_be_dealt)
+            card_count = 0
+            player_count = len(self.players)
+            for card in to_be_dealt:
+                self.players[card_count % player_count].add_card(card)
+                card_count += 1
+            print("Cards have been redistributed amongst remaining players.\n")
+        
+        return True if len(self.players) == 1 else False
+    
+    def next_player(self, player):
+        index = self.players.index(player)
+        return self.players[(index + 1) % len(self.players)]
         
     def next_round(self):
-        self.current_round += 1
-        self.current_player = 0
-        self.current_turn = 0
+        pass
     
     def fight_calculate(self, attacker, defender):
         card1 = attacker.place_card()
