@@ -216,6 +216,18 @@ class Game:
         print(f"Player {winner.id} wins this fight!")
         return winner, loser
 
+    def play_go_around(self):
+        players_copy = list(self.players) #note copy made in case of player removal during a round
+        for attacker in players_copy:
+            if attacker not in self.players:
+                continue
+            defender = self.next_player(attacker)
+            winner, loser = self.fight_calculate(attacker, defender)
+            if not loser.hand:
+                if self.eliminate_player(loser) == True:
+                    return True
+        return False
+
     def __str__(self):
         players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
         return (
