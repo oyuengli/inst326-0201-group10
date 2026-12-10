@@ -124,8 +124,17 @@ class Game:
             self.players[card_count % player_count].add_card(card)
             card_count += 1
     
-    def play_rps(self, player1, player2):
-        pass
+    def play_rps(self, player1: Player, player2: Player):
+        while True:
+            choice1 = player1.choose_rps()
+            choice2 = player2.choose_rps()
+            print(f"Player {player1.id} threw {choice1}, Player {player2.id} threw {choice2}.\n")
+            if choice1 == choice2:
+                print("Tie, choose again!\n")
+                continue
+            winner = player1 if (choice1 == "rock" and choice2 == "scissors") or (choice1 == "scissors" and choice2 == "paper") or (choice1 == "paper" and choice2 == "rock") else player2
+            print(f"Player {winner.id} wins the rps\n")
+            return winner
         
     def eliminate_player(self):
         pass
