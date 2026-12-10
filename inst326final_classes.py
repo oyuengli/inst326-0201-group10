@@ -22,8 +22,8 @@ class Player:
     def place_card(self):
         pass
     
-    def remove_card(self):
-        pass
+    def remove_card(self, card):
+        return self.hand.pop(card)
         
     def choose_rps(self):
         pass
