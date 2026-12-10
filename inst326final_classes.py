@@ -98,7 +98,7 @@ class Game:
                 suit = card["suit"]
                 name = f"{rank} of {suit.title()}"
             deck.append(Card(name, suit, card["value"]))
-        return deck
+        self.deck = deck
         
     def deal(self, deck):
         player_count = len(self.players)
