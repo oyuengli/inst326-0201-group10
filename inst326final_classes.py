@@ -184,7 +184,21 @@ class Game:
             loser = attacker
             win_card = card2
             lose_card = card1
+        
+        yoinked = []
+        if win_card.rank == "K":
+            yoinked = loser.hand[:3]
+            print(f"King was a winning card, steal the losers top 3 cards from player {loser.id}!\n")    
         winner.top_to_bottom(win_card)
+        for card in yoinked:
+            loser.remove_card(card)
+            winner.add_card(card)
+        
+        if win_card.rank == "Q" and loser.hand is not []:
+            random.shuffle(loser.hand)
+            print(f"Queen wins, player {loser.id} gets their hand shuffled!\n")
+        print(f"Player {winner.id} wins this fight!")
+        return winner, loser
 
     def __str__(self):
         players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
