@@ -173,6 +173,58 @@ class Game:
         index = self.players.index(player)
         return self.players[(index + 1) % len(self.players)]
         
+    def player_kicked(self):
+     least_cards = len(self.players[0].hand)
+     players_tied = []
+     for player in self.players:
+         if len(player.hand) < least_cards:
+             least_cards = len(player.hand)
+     for player in self.players:
+            if len(player.hand) == least_cards:
+                players_tied.append(player)
+     if len(players_tied) == 1:
+                 return players_tied[0]
+     
+     least_points = players_tied[0].cumulative_val
+     lowpoint_tied = []
+     for player in players_tied:
+         if player.cumulative_val < least_points:
+             least_points = player.cumulative_val
+     for player in players_tied: 
+         if player.cumulative_val == least_points:
+             lowpoint_tied.append(player)
+     if len(lowpoint_tied) == 1:
+             return lowpoint_tied[0]
+     if len(lowpoint_tied) == 2:
+            winner = self.play_rps(lowpoint_tied[0], lowpoint_tied[1])
+            if winner == lowpoint_tied[0]:
+                return lowpoint_tied[1]
+            elif winner == lowpoint_tied[1]:
+                return lowpoint_tied[0] 
+     if len(lowpoint_tied) >= 3:
+         loser = self.play_dice(lowpoint_tied) 
+         return loser
+
+    def play_dice(self, players_tied):
+        while len(players_tied) >= 2:
+         player_roll = {}
+         for player in players_tied:
+            dice_roll = random.randint(1, 6)
+            player_roll[player] = dice_roll
+            print(f"Player {player.id} rolled a {dice_roll}!\n")
+
+         lowest_roll = player_roll[players_tied[0]]
+         for player in players_tied:
+                if player_roll[player] < lowest_roll:
+                    lowest_roll = player_roll[player]
+         losers = []
+         for player in players_tied:
+            if player_roll[player] == lowest_roll:  
+                losers.append(player)
+         if len(losers) == 1:
+          return losers[0]
+         players_tied = losers
+            
     def next_round(self):
         pass
     
