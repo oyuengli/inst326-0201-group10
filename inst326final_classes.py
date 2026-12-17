@@ -325,6 +325,9 @@ class Game:
           return losers[0]
          players_tied = losers
             
+    def next_round(self):
+        self.current_round += 1
+    
     def play_round(self):
         print(f"Round {self.current_round}\n")
         for go_around in range(1, 4):
