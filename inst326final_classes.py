@@ -325,10 +325,10 @@ class Game:
           return losers[0]
          players_tied = losers
             
-    def next_round(self):
+    def play_round(self):
         print(f"Round {self.current_round}\n")
         for go_around in range(1, 4):
-            print(f"--- Go-around {go_around} of 3 ---\n")
+            print(f"Go-around {go_around} of 3 \n")
             if self.play_go_around():
                 return True
             print(str(self))
