@@ -268,7 +268,7 @@ class Game:
         
         yoinked = [lose_card]
         if win_card.rank == "K":
-            yoinked = loser.hand[:3]
+            yoinked = [lose_card] + [card for card in loser.hand if card is not lose_card][:2]
             print(f"King was a winning card, steal the losers top 3 cards from player {loser.id}!\n")    
         winner.top_to_bottom(win_card)
         for card in yoinked:
