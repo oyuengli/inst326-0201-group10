@@ -1,6 +1,10 @@
 import json, random
 
 class Player:
+    """Represents a player and all the cards they hold, performs hand operations
+    as well as all the player choices.
+    """
+    
     def __init__(self, id, cards=None, rps="", cumulative_val=0):
         """Defines attributes for the Player class.
 
@@ -114,6 +118,7 @@ class Player:
 
 
 class Card:
+    """Represents a card's values and name, used in comparison to each other."""
     def __init__(self, card_name, suit, value_points=0, rank=None):
         """Defines attributes for the Card class
 
@@ -167,7 +172,8 @@ class Card:
 
 
 class Game:
-    """_summary_
+    """Handles all game logic with each round as well as player elimination. 
+    Main algorithm appears here for comparisons as well as player kicking.
     """
     def __init__(self, players=None):
         """
