@@ -32,12 +32,10 @@ class Player:
         self.cumulative_val += card.value_points
         
     def choose_card(self):
-        """Allows for the player to choose one of their top three cards to be 
-        played.
+        """A player chooses which card the want to place from the first three cards in their hand against their openent.
         
         Returns:
-            the selected card
-        
+             The selected card being placed or None if there is no card to place.
         Author: Anthony
         """
         selection = self.hand[:3]
@@ -106,9 +104,9 @@ class Player:
             print("Invalid input, make sure your choice is r, p, s (or the full word).\n")
 
     def __str__(self):
-        """
+        """Returns a string with the players id, points, rps decision, and their hand.
         
-        Author:
+        Author: Jayla
         """
         cards_str = ", ".join(str(card) for card in self.hand) if self.hand else "No cards"
         return (
@@ -117,9 +115,9 @@ class Player:
         )
 
     def __repr__(self):
-        """
+        """returns a string with the players id, cards in their hand, how many points they have.
                 
-        Author:
+        Author: Anthony
         """
         return f"Player(id={self.id}, cards={len(self.hand)}, pts={self.cumulative_val})"
 
@@ -142,9 +140,15 @@ class Card:
         self.rank = rank
         
     def compare_to(self, other: 'Card'):
-        """
+        """Compares two cards rank against one another determining which cards tie, wins, or loses. 
+        
+        Args: 
+            other: The other card thats being compared 
+         
+         Returns:
+            compares two cards and returns 0 if cards tie, 1 if one card wins, -1 if a card loses
                 
-        Author:
+        Author: Jayla
         """
         
         if self.rank == "joker" and other.rank == "joker":
@@ -164,16 +168,16 @@ class Card:
         return 0
 
     def __str__(self):
-        """
+        """Returns a cards name and how many points its worth.
                 
-        Author:
+        Author: Anthony
         """
         return f"{self.card_name} ({self.value_points} pts)"
 
     def __repr__(self):
-        """
+        """Returns the string with information of a card.
                 
-        Author:
+        Author: Anthony
         """
         return self.__str__()
 
@@ -183,9 +187,12 @@ class Game:
     Main algorithm appears here for comparisons as well as player kicking.
     """
     def __init__(self, players=None):
-        """
+        """Initializes the players, deck, players eliminated, and the current round its on.
+
+        Args:
+          players: list of players in the game.
                 
-        Author:
+        Author: Anthony
         """
         self.players = players if players is not None else []
         self.deck = []
@@ -287,9 +294,11 @@ class Game:
         return True if len(self.players) == 1 else False
     
     def next_player(self, player):
-        """
-                
-        Author:
+        """Returns the index of each player, showing whos turn it is.
+        Args: 
+          player: the current player  
+        Returns: the next player whos going to play a turn.
+        Author: Anthony
         """
         index = self.players.index(player)
         return self.players[(index + 1) % len(self.players)]
@@ -299,7 +308,7 @@ class Game:
         they are prompted to play rps, if three or more players are tied they are promped to do a random dice roll calling the play_dice method. 
      
         Returns: 
-        Player: The player that is being eliminated.  
+        player: The player that is being eliminated.  
      
          Author: Deanna
         """
@@ -368,8 +377,8 @@ class Game:
         self.current_round += 1
     
     def play_round(self):
-        """Docstring
-        
+        """The round logic for how a round is played returning the player who gets eliminated at the end of the round.
+        Author: Anthony
         """
         print(f"Round {self.current_round}\n")
         for go_around in range(1, 4):
@@ -436,15 +445,8 @@ class Game:
         return winner, loser
 
     def play_go_around(self):
-        """Represents one overall rotation to all players.
+        """
         
-        Args:
-            none
-            
-        Returns:
-            Whether or not there is only one player left
-        
-        Author: Anthony
         """
         
         players_copy = list(self.players) #note copy made in case of player removal during a round
@@ -459,6 +461,14 @@ class Game:
         return False
     
     def play_game(self):
+        """Plays a game with each round until there is one player last standing.
+
+        Returns:
+              the winner of the whole game.
+        Author: Anthony
+        
+        
+        """
         while len(self.players) > 1:
             if self.play_round():
                 break
@@ -469,6 +479,10 @@ class Game:
         return winner
 
     def __str__(self):
+        """Returns a string with the game state, deck size, cards, and players.
+        Author: Jayla
+        
+        """
         players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
         return (
             f"Game State:\n"
