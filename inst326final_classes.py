@@ -77,7 +77,7 @@ class Player:
         """
         options = {"r": "rock", "p": "paper", "s": "scissors"}
         while True:
-            choice = input(f"PLayer {self.id} Choose rock (r), paper (p), or scissors (s):").strip().lower()
+            choice = input(f"Player {self.id} Choose rock (r), paper (p), or scissors (s):").strip().lower()
             if choice in options:            # "r" -> "rock"
                 choice = options[choice]
 
@@ -169,6 +169,7 @@ class Game:
         self.players = players if players is not None else []
         self.deck = []
         self.eliminated = []
+        self.current_round = 1
     
     def import_deck(self, filepath):
         """Reads a JSON file of cards and returns a list of Cards objects.
@@ -257,44 +258,41 @@ class Game:
         return self.players[(index + 1) % len(self.players)]
         
     def player_kicked(self):
-     """Determines how a player is eliminated based on the amount of their cards and their cumulative point value. If two players are tied
-     they are prompted to play rps, if three or more players are tied they are promped to do a random dice roll calling the play_dice method. 
+        """Determines how a player is eliminated based on the amount of their cards and their cumulative point value. If two players are tied
+        they are prompted to play rps, if three or more players are tied they are promped to do a random dice roll calling the play_dice method. 
      
-     Returns: 
-       Player: The player that is being eliminated.  
+        Returns: 
+        Player: The player that is being eliminated.  
      
-     Author: Deanna
-     """
-     least_cards = len(self.players[0].hand)
-     players_tied = []
-     for player in self.players:
-         if len(player.hand) < least_cards:
-             least_cards = len(player.hand)
-     for player in self.players:
+         Author: Deanna
+        """
+        least_cards = len(self.players[0].hand)
+        players_tied = []
+        for player in self.players:
+            if len(player.hand) < least_cards:
+                least_cards = len(player.hand)
+        for player in self.players:
             if len(player.hand) == least_cards:
                 players_tied.append(player)
-     if len(players_tied) == 1:
-                 return players_tied[0]
-     
-     least_points = players_tied[0].cumulative_val
-     lowpoint_tied = []
-     for player in players_tied:
-         if player.cumulative_val < least_points:
-             least_points = player.cumulative_val
-     for player in players_tied: 
-         if player.cumulative_val == least_points:
-             lowpoint_tied.append(player)
-     if len(lowpoint_tied) == 1:
-             return lowpoint_tied[0]
-     if len(lowpoint_tied) == 2:
+        if len(players_tied) == 1:
+            return players_tied[0]
+
+        least_points = players_tied[0].cumulative_val
+        lowpoint_tied = []
+        for player in players_tied:
+            if player.cumulative_val < least_points:
+                least_points = player.cumulative_val
+        for player in players_tied:
+            if player.cumulative_val == least_points:
+                lowpoint_tied.append(player)
+        if len(lowpoint_tied) == 1:
+            return lowpoint_tied[0]
+        if len(lowpoint_tied) == 2:
             winner = self.play_rps(lowpoint_tied[0], lowpoint_tied[1])
             if winner == lowpoint_tied[0]:
                 return lowpoint_tied[1]
-            elif winner == lowpoint_tied[1]:
-                return lowpoint_tied[0] 
-     if len(lowpoint_tied) >= 3:
-         loser = self.play_dice(lowpoint_tied) 
-         return loser
+            return lowpoint_tied[0]
+        return self.play_dice(lowpoint_tied)
 
     def play_dice(self, players_tied):
         """Determines who the losers are from rolling dice, and if two or more players get a low dice roll they roll again until 
@@ -308,7 +306,7 @@ class Game:
         Author: Deanna
         """
 
-        while len(players_tied) >= 2:
+        while True:
          player_roll = {}
          for player in players_tied:
             dice_roll = random.randint(1, 6)
@@ -328,7 +326,16 @@ class Game:
          players_tied = losers
             
     def next_round(self):
-        pass
+        print(f"Round {self.current_round}\n")
+        for go_around in range(1, 4):
+            print(f"--- Go-around {go_around} of 3 ---\n")
+            if self.play_go_around():
+                return True
+            print(str(self))
+        kicked = self.player_kicked()
+        print(f"End of round {self.current_round}: "
+              f"Player {kicked.id} is kicked out!\n")
+        return self.eliminate_player(kicked)
     
     def fight_calculate(self, attacker, defender):
         card1 = attacker.choose_card()
