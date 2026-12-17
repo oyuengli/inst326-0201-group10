@@ -32,7 +32,14 @@ class Player:
         self.cumulative_val += card.value_points
         
     def choose_card(self):
-        """Docstring"""
+        """Allows for the player to choose one of their top three cards to be 
+        played.
+        
+        Returns:
+            the selected card
+        
+        Author: Anthony
+        """
         selection = self.hand[:3]
         if len(selection) <= 1:
             return selection[0] if selection else None
@@ -429,8 +436,15 @@ class Game:
         return winner, loser
 
     def play_go_around(self):
-        """
-        Docstring
+        """Represents one overall rotation to all players.
+        
+        Args:
+            none
+            
+        Returns:
+            Whether or not there is only one player left
+        
+        Author: Anthony
         """
         
         players_copy = list(self.players) #note copy made in case of player removal during a round
