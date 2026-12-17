@@ -28,6 +28,7 @@ class Player:
         self.cumulative_val += card.value_points
         
     def choose_card(self):
+        """Docstring"""
         selection = self.hand[:3]
         if len(selection) <= 1:
             return selection[0] if selection else None
@@ -327,9 +328,13 @@ class Game:
          players_tied = losers
             
     def next_round(self):
+        """Docstring"""
         self.current_round += 1
     
     def play_round(self):
+        """Docstring
+        
+        """
         print(f"Round {self.current_round}\n")
         for go_around in range(1, 4):
             print(f"Go-around {go_around} of 3 \n")
@@ -342,6 +347,11 @@ class Game:
         return self.eliminate_player(kicked)
     
     def fight_calculate(self, attacker, defender):
+        """
+        
+        Docstring
+        """
+                
         card1 = attacker.choose_card()
         card2 = defender.choose_card()
         print(f"Player {attacker.id} plays {card1} vs Player {defender.id} plays {card2}\n")
@@ -382,6 +392,10 @@ class Game:
         return winner, loser
 
     def play_go_around(self):
+        """
+        Docstring
+        """
+        
         players_copy = list(self.players) #note copy made in case of player removal during a round
         for attacker in players_copy:
             if attacker not in self.players:
