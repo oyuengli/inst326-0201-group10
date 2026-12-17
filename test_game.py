@@ -1,4 +1,4 @@
-ffrom inst326final_classes import Card, Player, Game
+from inst326final_classes import Card, Player, Game
 
 def test_lowest_card_amount():
   """Checks if a player with the lowest amount of cards is kicked or eliminated."""
