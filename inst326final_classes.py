@@ -26,6 +26,19 @@ class Player:
        
         self.hand.append(card)
         self.cumulative_val += card.value_points
+        
+    def choose_card(self):
+        selection = self.hand[:3]
+        if len(selection) <= 1:
+            return selection[0] if selection else None
+        print(f"Player {self.id}, choose your card to play!\n")
+        for card in selection:
+            print(f"{selection.index(card)}. {card}\n")
+        while True:
+            pick = input(f"Player {self.id}, input 1 - {len(selection)}: ").strip()
+            if pick.isdigit() and 1 <= int(pick) <= len(selection):
+                return selection[int(pick) - 1]
+            print(f"Invalid input, enter a number from 1 to {len(selection)}.\n")
             
     def place_card(self):
         """Returns first card for a players hand"
@@ -318,8 +331,8 @@ class Game:
         pass
     
     def fight_calculate(self, attacker, defender):
-        card1 = attacker.place_card()
-        card2 = defender.place_card()
+        card1 = attacker.choose_card()
+        card2 = defender.choose_card()
         print(f"Player {attacker.id} plays {card1} vs Player {defender.id} plays {card2}\n")
         if card1.rank == "J" or card2.rank == "J":
             print("Power card Jack has been played, time for rock-paper-scissors to decide the winner!\n")
@@ -344,7 +357,7 @@ class Game:
         
         yoinked = [lose_card]
         if win_card.rank == "K":
-            yoinked = loser.hand[:3]
+            yoinked = [lose_card] + [card for card in loser.hand if card is not lose_card][:2]
             print(f"King was a winning card, steal the losers top 3 cards from player {loser.id}!\n")    
         winner.top_to_bottom(win_card)
         for card in yoinked:
