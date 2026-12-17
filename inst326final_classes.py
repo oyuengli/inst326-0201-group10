@@ -2,13 +2,15 @@ import json, random
 
 class Player:
     def __init__(self, id, cards=None, rps="", cumulative_val=0):
-        """defines attributes for the Player class
+        """Defines attributes for the Player class.
 
         Args:
             id (int): player identification number
             cards (list of card objects): cards the player is currently holding
             rps (str): "hand" signal a player is throwing for rock-paper-scissors
             cumulative_val (int): cumulative value points of cards player is holding
+        
+        Author: Olivia
         """
         self.id = id
         self.hand = cards if cards is not None else []
@@ -16,24 +18,50 @@ class Player:
         self.cumulative_val = cumulative_val
         
     def add_card(self, card):
+        """ Adds a card to players hand by adding the cumulative value to the cards point value.
+        
+        card: The card that is added to the hand.
+        Author: Jayla
+        """
+       
         self.hand.append(card)
         self.cumulative_val += card.value_points
             
     def place_card(self):
+        """Returns first card for a players hand"
+        
+        Returns: The first card of a player.
+        Author: Deanna
+        """
         if len(self.hand) == 0:
             return None
         card = self.hand[0]
         return card
           
     def remove_card(self, card):
+        """Removes a card from a players hand by subtracting the 
+
+        card: The card that is removed.
+        Author: Deanna
+        """
         self.hand.remove(card)
         self.cumulative_val -= card.value_points
     
     def top_to_bottom(self, card):
+        """Removes and adds a card to the hand.
+        
+        card: The card that is removed or added.
+        Author: Anthony
+        """
         self.remove_card(card)
         self.add_card(card)
         
     def choose_rps(self):
+        """
+        
+        
+        Author: 
+        """
         options = {"r": "rock", "p": "paper", "s": "scissors"}
         while True:
             choice = input(f"PLayer {self.id} Choose rock (r), paper (p), or scissors (s):").strip().lower()
@@ -47,6 +75,10 @@ class Player:
             print("Invalid input, make sure your choice is r, p, s (or the full word).\n")
 
     def __str__(self):
+        """
+        
+        Author:
+        """
         cards_str = ", ".join(str(card) for card in self.hand) if self.hand else "No cards"
         return (
             f"Player {self.id} | Points: {self.cumulative_val} | "
@@ -54,6 +86,10 @@ class Player:
         )
 
     def __repr__(self):
+        """
+                
+        Author:
+        """
         return f"Player(id={self.id}, cards={len(self.hand)}, pts={self.cumulative_val})"
 
 
@@ -65,6 +101,7 @@ class Card:
             card_name (str): name of the card (e.g Queen of Hearts)
             suit (str)): suit of card
             value_points (int): numerical value of the card
+        Author: Olivia
         """
         self.card_name = card_name
         self.suit = suit
@@ -72,6 +109,10 @@ class Card:
         self.rank = rank
         
     def compare_to(self, other: 'Card'):
+        """
+                
+        Author:
+        """
         
         if self.rank == "joker" and other.rank == "joker":
             return 0
@@ -90,9 +131,17 @@ class Card:
         return 0
 
     def __str__(self):
+        """
+                
+        Author:
+        """
         return f"{self.card_name} ({self.value_points} pts)"
 
     def __repr__(self):
+        """
+                
+        Author:
+        """
         return self.__str__()
 
 
@@ -100,6 +149,10 @@ class Game:
     """_summary_
     """
     def __init__(self, players=None):
+        """
+                
+        Author:
+        """
         self.players = players if players is not None else []
         self.deck = []
         self.eliminated = []
@@ -112,6 +165,7 @@ class Game:
 
         Returns:
             list[Cards]: one Card object per entry in the file
+        Author: Anthony
         """
         with open(filepath, "r", encoding="utf-8") as f:
             card_info = json.load(f)
@@ -129,6 +183,10 @@ class Game:
         return deck
         
     def deal(self, deck):
+        """
+                
+        Author: Anthony
+        """
         player_count = len(self.players)
         if player_count < 3:
             raise ValueError("Need 3 or more players to play game")
@@ -139,6 +197,10 @@ class Game:
             card_count += 1
     
     def play_rps(self, player1: Player, player2: Player):
+        """
+                
+        Author: Anthony
+        """
         while True:
             choice1 = player1.choose_rps()
             choice2 = player2.choose_rps()
@@ -151,6 +213,10 @@ class Game:
             return winner
         
     def eliminate_player(self, player : Player):
+        """
+                
+        Author: Anthony
+        """
         print(f"Player {player.id} has been eliminated.\n")
         self.players.remove(player)
         self.eliminated.append(player)
@@ -170,10 +236,22 @@ class Game:
         return True if len(self.players) == 1 else False
     
     def next_player(self, player):
+        """
+                
+        Author:
+        """
         index = self.players.index(player)
         return self.players[(index + 1) % len(self.players)]
         
     def player_kicked(self):
+     """Determines how a player is eliminated based on the amount of their cards and their cumulative point value. If two players are tied
+     they are prompted to play rps, if three or more players are tied they are promped to do a random dice roll calling the play_dice method. 
+     
+     Returns: 
+       Player: The player that is being eliminated.  
+     
+     Author: Deanna
+     """
      least_cards = len(self.players[0].hand)
      players_tied = []
      for player in self.players:
@@ -206,6 +284,17 @@ class Game:
          return loser
 
     def play_dice(self, players_tied):
+        """Determines who the losers are from rolling dice, and if two or more players get a low dice roll they roll again until 
+        a loser is eliminated.
+
+        Args: 
+            players_tied: A list of tied players
+
+        Returns: 
+             Player: The loser of the game who got the lowest dice roll.
+        Author: Deanna
+        """
+
         while len(players_tied) >= 2:
          player_roll = {}
          for player in players_tied:
