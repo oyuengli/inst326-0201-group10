@@ -55,7 +55,9 @@ class Player:
     def remove_card(self, card):
         """Removes a card from a players hand by subtracting the 
 
-        card: The card that is removed.
+        Args:
+            card: The card that is removed.
+        
         Author: Deanna
         """
         self.hand.remove(card)
@@ -64,17 +66,21 @@ class Player:
     def top_to_bottom(self, card):
         """Removes and adds a card to the hand.
         
-        card: The card that is removed or added.
+        Args:
+            card: The card that is removed and then added added.
+        
         Author: Anthony
         """
         self.remove_card(card)
         self.add_card(card)
         
     def choose_rps(self):
-        """
+        """Prompts the player to choose rock paper or scissors for a game of rps.
         
-        
-        Author: 
+        Args:
+            None
+            
+        Author: Anthony
         """
         options = {"r": "rock", "p": "paper", "s": "scissors"}
         while True:
@@ -109,12 +115,13 @@ class Player:
 
 class Card:
     def __init__(self, card_name, suit, value_points=0, rank=None):
-        """defines attributes for the Card class
+        """Defines attributes for the Card class
 
         Args:
             card_name (str): name of the card (e.g Queen of Hearts)
             suit (str)): suit of card
             value_points (int): numerical value of the card
+            
         Author: Olivia
         """
         self.card_name = card_name
@@ -180,6 +187,7 @@ class Game:
 
         Returns:
             list[Cards]: one Card object per entry in the file
+            
         Author: Anthony
         """
         with open(filepath, "r", encoding="utf-8") as f:
@@ -198,8 +206,11 @@ class Game:
         return deck
         
     def deal(self, deck):
-        """
-                
+        """Takes a deck object and deals cards amongst the players in the current game.
+        
+        Args:
+            deck: a deck object to be dealt
+        
         Author: Anthony
         """
         player_count = len(self.players)
@@ -212,8 +223,14 @@ class Game:
             card_count += 1
     
     def play_rps(self, player1: Player, player2: Player):
-        """
-                
+        """Runs and returns the winner of a rock paper scissors game.
+        
+        Args:
+            player1: one player that will play rps
+            player2: another player that will play rps
+        
+        Returns:
+            winner: the winning player
         Author: Anthony
         """
         while True:
@@ -228,8 +245,14 @@ class Game:
             return winner
         
     def eliminate_player(self, player : Player):
-        """
-                
+        """Eliminates the passed in player and redistributes cards to others.
+        
+        Args:
+            player: player to be eliminated
+        
+        Returns:
+            true if there is only one remaining player, else false
+        
         Author: Anthony
         """
         print(f"Player {player.id} has been eliminated.\n")
@@ -328,7 +351,7 @@ class Game:
          players_tied = losers
             
     def next_round(self):
-        """Docstring"""
+        """Iterates the round counter to start the next round."""
         self.current_round += 1
     
     def play_round(self):
@@ -347,9 +370,17 @@ class Game:
         return self.eliminate_player(kicked)
     
     def fight_calculate(self, attacker, defender):
-        """
+        """Takes two chosen cards from each player fighting, and decides the winner
+        based on card values and types.
         
-        Docstring
+        Args:
+            attacker: the first player in the order
+            defender: the next player in order
+            
+        Returns:
+            The winner and loser players
+        
+        Author: Anthony
         """
                 
         card1 = attacker.choose_card()
