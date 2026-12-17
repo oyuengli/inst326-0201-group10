@@ -391,6 +391,16 @@ class Game:
                 if self.eliminate_player(loser) == True:
                     return True
         return False
+    
+    def play_game(self):
+        while len(self.players) > 1:
+            if self.play_round():
+                break
+            self.next_round()
+            print(str(self))
+        winner = self.players[0]
+        print(f"Player {winner.id} is the last one standing and wins the game!")
+        return winner
 
     def __str__(self):
         players_str = "\n  ".join(str(player) for player in self.players) if self.players else "None"
