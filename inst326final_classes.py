@@ -445,8 +445,12 @@ class Game:
         return winner, loser
 
     def play_go_around(self):
-        """
+        """Provides functionality for one rotation amongst all players.
         
+        Returns:
+            If there is only one player remaining
+        
+        Author: Anthony
         """
         
         players_copy = list(self.players) #note copy made in case of player removal during a round
