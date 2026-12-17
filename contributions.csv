@@ -2,6 +2,5 @@
 A10-4,Deanna St.Pierre,inst326final_classes.py,Game.player_kicked,1,,no,3c2f3c6ffecc452a88d71dc986f56d32f8c40540,individual,elimination logic
 A10-4,Deanna St.Pierre,inst326final_classes.py,Game.play_dice,2,3,no,3c2f3c6ffecc452a88d71dc986f56d32f8c40540,individual,dice rolling logic
 
-student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
-A10-4,Deanna St.Pierre,inst326final_classes.py,Game.player_kicked,1,,no,3c2f3c6ffecc452a88d71dc986f56d32f8c40540,individual,elimination logic
-A10-4,Deanna St.Pierre,inst326final_classes.py,Game.play_dice,2,3,no,3c2f3c6ffecc452a88d71dc986f56d32f8c40540,individual,dice rolling logic
+A10-4,Jayla Cunningham,inst326final_classes.py,Player.add_comapre,1,,no,4df4555,individual,adds a card to player hand and updates cumulative value
+A10-4,Jayla Cunningham,inst326final_classes.py,add str,2,4,no,4df4555,individual,compare logic
