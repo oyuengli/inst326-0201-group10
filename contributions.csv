@@ -5,3 +5,5 @@ A10-1,Jayla Cunningham,inst326final_classes.py,Player.add_compare,1,,no,02477777
 A10-1,Jayla Cunningham,inst326final_classes.py,add str,2,4,no,0247777788e2bc1c3f2c8877ed4aa73806d83638,individual,compare logic
 A10-3,Anthony Russo,inst326final_classes.py,Game.import_deck,1,5,no,debce19e5d6db3b749d1063a7695bf3b44817bd4,individual,useful with json importing
 A10-3,Anthony Russo,inst326final_classes.py,Game.import_deck,2,7,no,debce19e5d6db3b749d1063a7695bf3b44817bd4,individual,uses json to import a deck from a preexisting file making it easier to change later
+A10-2,Olivia Yuengling,inst326final_classes.py,Card.__init__,1,2,no,e5ea907feefe8c454473652b78e33b67a8c9a704,individual,Puts in a default value for card points
+A10-2,Olivia Yuengling,inst326final_classes.py,Players.__init__,2,,no,5f4dd5c2790e552a7aa49f09daa83de2e9a62aa0,individual,initializing classes
