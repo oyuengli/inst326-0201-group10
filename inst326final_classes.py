@@ -305,6 +305,7 @@ class Game:
 
         Returns: 
              Player: The loser of the game who got the lowest dice roll.
+        Technique: technique 3, F strings
         Author: Deanna
         """
 
